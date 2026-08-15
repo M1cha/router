@@ -61,6 +61,7 @@ update-ca-trust
 These container images are built and updated locally. They need an update to
 their base image version to receive major package updates.
 
+- ddclient
 - dhcp6c
 - dnsmasq
 - jool
