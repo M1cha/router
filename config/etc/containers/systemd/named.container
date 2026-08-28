@@ -16,6 +16,7 @@ Entrypoint=/etc/bind/run
 [Service]
 Restart=always
 RestartSec=10
+LogNamespace=volatile
 
 [Install]
 WantedBy=multi-user.target
