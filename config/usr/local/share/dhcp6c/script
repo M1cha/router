@@ -28,11 +28,5 @@ nft add element inet router cloudflare_data "{ $addr_cloudflare_data }"
 
 echo -n "$addr_cloudflare_data" > /run/dhcp6c-addresses/addr_cloudflare_data
 
-nft -f - <<EOF
-flush chain inet router translate_wg0_prefix
-table inet router {
-    chain translate_wg0_prefix {
-        ip6 saddr fd33:1491:4cfa:1000::/64 snat ip6 prefix to $prefix_public
-    }
-}
-EOF
+nft flush map inet router wg0_snat
+nft add element inet router wg0_snat "{ fd33:1491:4cfa:1000::/64 : $prefix_public }"
