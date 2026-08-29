@@ -8,8 +8,6 @@ if [ -z "${PDINFO:-}" ]; then
     exit 0
 fi
 
-echo "$PDINFO"
-
 # Alpine doesn't have ipv6calc.
 mac_to_eui64() {
     IFS=: read -r a b c d e f <<< "$1"
@@ -17,16 +15,33 @@ mac_to_eui64() {
         "$((0x$a ^ 2))" "0x$b" "0x$c" "0x$d" "0x$e" "0x$f"
 }
 
+setup_cloudflare() {
+    local prefix_lan_inet_hs
+    local addr_cloudflare_data
+
+    prefix_lan_inet_hs=$(ipcalc -j -S 64 "$prefix" | jq -r '.SPLITNETWORK[45]')
+    addr_cloudflare_data="${prefix_lan_inet_hs::-5}:$(mac_to_eui64 8e:cc:7e:8a:4e:16)"
+
+    nft flush set inet router cloudflare_data
+    nft add element inet router cloudflare_data "{ $addr_cloudflare_data }"
+
+    # This is used by ddclient
+    echo -n "$addr_cloudflare_data" > /run/dhcp6c-addresses/addr_cloudflare_data
+}
+
+setup_wireguard() {
+    local prefix_public
+
+    prefix_public=$(ipcalc -j -S 64 "$prefix" | jq -r '.SPLITNETWORK[10]')
+
+    nft flush map inet router wg0_snat
+    nft add element inet router wg0_snat "{ fd33:1491:4cfa:1000::/64 : $prefix_public }"
+}
+
+# Just for debugging
+echo "$PDINFO"
+
 prefix=$(echo "$PDINFO" | cut -d' ' -f1)
-prefix_public=$(ipcalc -j -S 64 "$prefix" | jq -r '.SPLITNETWORK[10]')
 
-prefix_lan_inet_hs=$(ipcalc -j -S 64 "$prefix" | jq -r '.SPLITNETWORK[45]')
-addr_cloudflare_data="${prefix_lan_inet_hs::-5}:$(mac_to_eui64 8e:cc:7e:8a:4e:16)"
-
-nft flush set inet router cloudflare_data
-nft add element inet router cloudflare_data "{ $addr_cloudflare_data }"
-
-echo -n "$addr_cloudflare_data" > /run/dhcp6c-addresses/addr_cloudflare_data
-
-nft flush map inet router wg0_snat
-nft add element inet router wg0_snat "{ fd33:1491:4cfa:1000::/64 : $prefix_public }"
+setup_cloudflare
+setup_wireguard
