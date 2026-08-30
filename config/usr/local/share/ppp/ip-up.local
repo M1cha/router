@@ -1,8 +1,0 @@
-#!/usr/bin/bash
-
-interface="$1"
-device="$2"
-
-if [ "$device" == "modem" ]; then
-	ip link set dev "$interface" mtu 1500
-fi

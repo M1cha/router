@@ -10,7 +10,6 @@ ContainerName=ppp-%I
 Image=localhost/ppp:latest
 AutoUpdate=local
 Volume=/run/ppp/peers/modem:/etc/ppp/peers/modem:ro,idmap,z
-Volume=/usr/local/share/ppp/ip-up.local:/etc/ppp/ip-up.local:ro,idmap,z
 Exec=pppd call %I nodetach up_sdnotify
 Network=host
 AddCapability=NET_ADMIN,NET_RAW
