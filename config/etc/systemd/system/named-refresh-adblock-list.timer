@@ -2,8 +2,7 @@
 Description=Nightly adblock list refresh job
 
 [Timer]
-OnCalendar=daily
-RandomizedDelaySec=900
+OnCalendar=*-*-* 23:00:00 Europe/Berlin
 Persistent=true
 
 [Install]
