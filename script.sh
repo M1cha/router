@@ -53,6 +53,8 @@ cleanup_systemd() {
 install() {
 	cd "$HOME/tmp_config"
 
+	chmod 0600 usr/local/share/ppp/peers/*
+
 	tmp2sys etc/hostname
 	tmp2sys etc/sysctl.d/30-router.conf
 	tmp2sys etc/subuid
