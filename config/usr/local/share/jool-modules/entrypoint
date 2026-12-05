@@ -3,18 +3,15 @@
 set -xeuo pipefail
 
 kernel_revision=$(uname -r)
-arch=$(uname -m)
 
 dnf install -y \
 	awk \
+	gcc \
 	git \
-	koji \
+	make \
 	patch
 
-koji download-build --rpm --arch="$arch" "kernel-devel-$kernel_revision"
-dnf install -y "kernel-devel-$kernel_revision.rpm"
-
-git clone https://github.com/NICMx/Jool.git -b v4.1.15 /opt/jool
+git clone https://github.com/NICMx/Jool.git -b v4.1.15 --depth=1 /opt/jool
 
 pushd /opt/jool
 patch -p1 < /run/media/jool/jool.patch

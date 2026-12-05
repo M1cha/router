@@ -13,6 +13,7 @@ UserNS=auto
 ContainerName=jool-modules
 Image=docker.io/fedora:%w
 Pull=newer
+Volume=/usr/src/kernels/%v:/usr/src/kernels/%v:idmap,ro
 Volume=/var/cache/jool-modules:/run/media/jool-modules:idmap,z
 Volume=/usr/local/share/jool-modules:/run/media/jool:idmap,z,ro
 Volume=/usr/local/share/jool-modules/entrypoint:/entrypoint:idmap,z,ro

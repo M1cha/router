@@ -33,9 +33,10 @@ virt-install \
 ### Install additional packages
 
 ```bash
-rpm-ostree install htop iperf3 node-exporter sqm-scripts tcpdump traceroute usbutils
+rpm-ostree install htop iperf3 kernel-devel-matched node-exporter sqm-scripts tcpdump traceroute usbutils
 ```
 
+- kernel-devel-matched: for building the jool kernel modules.
 - htop, iperf3, tcpdump, traceroute, usbutils: They're just very useful
 - node-exporter: for recording system information
 - sqm-scripts: Router stuff
