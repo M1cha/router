@@ -85,7 +85,6 @@ install() {
 		lan-inet_homeserver.service \
 		lan-void.service \
 		lan-mgmt.service \
-		lan-inet_vpn0.service \
 		netif@jool_internet.service \
 		netif@jool_parents.service \
 		netif@lan.service \

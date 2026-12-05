@@ -1,6 +1,6 @@
 [Unit]
 Description=dhcp6c
-After=network.target ppp@modem.service brvirt.service netif@lan.service lan-inet.service lan-inet_vpn0.service
+After=network.target ppp@modem.service brvirt.service netif@lan.service lan-inet.service
 BindsTo=ppp@modem.service
 Wants=ddclient@ipv6.service
 Before=ddclient@ipv6.service
