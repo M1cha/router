@@ -1,6 +1,7 @@
 [Unit]
 Description=ppp
-After=netif@%i.service
+Requires=nftables.service
+After=netif@%i.service nftables.service
 BindsTo=netif@%i.service
 Wants=ddclient@ipv4.service jool@internet.service jool@parents.service
 Before=ddclient@ipv4.service jool@internet.service jool@parents.service
