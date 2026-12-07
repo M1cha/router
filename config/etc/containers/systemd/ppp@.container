@@ -19,6 +19,7 @@ Notify=true
 AddDevice=/dev/ppp
 
 [Service]
+SuccessExitStatus=5
 Restart=always
 RestartSec=10
 ExecStartPre=process-secret-template \
