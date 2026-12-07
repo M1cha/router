@@ -10,6 +10,7 @@ StartLimitIntervalSec=0
 ContainerName=ppp-%I
 Image=localhost/ppp:latest
 AutoUpdate=local
+Label=router.autoupdate.disconnects
 Volume=/run/ppp/peers/modem:/etc/ppp/peers/modem:ro,idmap,z
 Exec=pppd call %I nodetach up_sdnotify
 Network=host
